@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interaction Page</title>
+    <style>
+        body {
+            font-family: serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+        }
+        #text {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: black;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .container {
+        border: 2px solid #ccc; /* 灰色實線邊框 */
+        padding: 20px;          /* 框框內部的留白 */
+        width: fit-content;    /* 讓框框寬度跟隨內容 */
+        text-align: center;    /* 讓裡面的文字和按鈕置中 */
+        display: inline-block; /* 讓框框可以並排（如果需要的話） */
+    }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="text">Hello</div>
+    <button id="myButton">Button</button>
+</div>
+
+    <script>
+        const textElement = document.getElementById('text');
+        const buttonElement = document.getElementById('myButton');
+
+        // 1. Mouse Over Event: Change color to pink
+        buttonElement.addEventListener('mouseover', function() {
+            textElement.style.color = 'magenta';
+        });
+
+        // 2. Mouse Out Event: (Optional) Revert color when mouse leaves
+        buttonElement.addEventListener('mouseout', function() {
+            // Only revert if it hasn't been clicked to "Mouse Click" yet
+            if (textElement.innerHTML === "Hello") {
+                textElement.style.color = 'black';
+            }
+        });
+
+        // 3. Mouse Click Event: Change text and keep color pink/magenta
+        buttonElement.addEventListener('click', function() {
+            textElement.innerHTML = 'Mouse Click';
+            textElement.style.color = 'magenta';
+        });
+    </script>
+
+</body>
+</html>
